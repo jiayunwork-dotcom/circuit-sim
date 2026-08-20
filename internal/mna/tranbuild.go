@@ -38,7 +38,7 @@ func BuildTranSystem(idx *netlist.Indexed, dt float64, st *State) (*System, erro
 			addInductorBranch(sys, el.A, el.B, comp, branch)
 			branch++
 		case netlist.Capacitor:
-			comp := CapacitorCompanion(el.Value, dt, 0)
+			comp := CapacitorCompanion(el.Value, dt, st.CV[capIdx])
 			capIdx++
 			addConductance(sys, el.A, el.B, comp.G)
 			addInjectedCurrent(sys, el.A, el.B, comp.I)

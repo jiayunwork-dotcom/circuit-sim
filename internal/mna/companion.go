@@ -7,7 +7,7 @@ type Companion struct {
 
 func CapacitorCompanion(c, dt, vPrev float64) Companion {
 	g := c / dt
-	return Companion{G: g, I: 0}
+	return Companion{G: g, I: g * vPrev}
 }
 
 func InductorCompanion(l, dt, iPrev float64) Companion {
