@@ -48,10 +48,9 @@ func parseTextLine(line string) (Element, error) {
 		valuePos = 4
 	} else {
 		k, ok := KindFromName(fields[0])
-		if !ok {
-			return Element{}, &Error{Code: ErrUnknownKind, Message: "unknown element kind " + fields[1]}
+		if ok {
+			kind = k
 		}
-		kind = k
 		el.A = fields[1]
 		el.B = fields[2]
 		valuePos = 3
