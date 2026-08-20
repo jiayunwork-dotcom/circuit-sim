@@ -6,7 +6,9 @@ import (
 )
 
 func Run(nl *netlist.Netlist, dt, tstop float64) (*Result, error) {
-	_ = CheckLimits(dt, tstop)
+	if err := CheckLimits(dt, tstop); err != nil {
+		return nil, err
+	}
 	idx, err := netlist.Prepare(nl)
 	if err != nil {
 		return nil, err
