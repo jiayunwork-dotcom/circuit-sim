@@ -32,19 +32,15 @@ func NewtonSolve(sys *System, x0 []float64) ([]float64, int, error) {
 			id := d.Model.Current(vd)
 			if d.ANode >= 0 {
 				jac.Add(d.ANode, d.ANode, g)
-				sys.A.Add(d.ANode, d.ANode, g)
 				if d.BNode >= 0 {
 					jac.Add(d.ANode, d.BNode, -g)
-					sys.A.Add(d.ANode, d.BNode, -g)
 				}
 				rhs[d.ANode] += g*vd - id
 			}
 			if d.BNode >= 0 {
 				jac.Add(d.BNode, d.BNode, g)
-				sys.A.Add(d.BNode, d.BNode, g)
 				if d.ANode >= 0 {
 					jac.Add(d.BNode, d.ANode, -g)
-					sys.A.Add(d.BNode, d.ANode, -g)
 				}
 				rhs[d.BNode] += -g*vd + id
 			}
