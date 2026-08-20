@@ -48,7 +48,10 @@ func rawToElement(re rawElement) (Element, error) {
 	if re.Name == "" {
 		return Element{}, &Error{Code: ErrBadSyntax, Message: "element missing name"}
 	}
-	kind, _ := FromString(re.Kind)
+	kind, ok := FromString(re.Kind)
+	if !ok {
+		return Element{}, &Error{Code: ErrUnknownKind, Message: "unknown element kind " + re.Kind}
+	}
 	el := Element{Name: re.Name, Kind: kind, A: re.A, B: re.B}
 	if re.Value != nil {
 		el.Value = *re.Value
