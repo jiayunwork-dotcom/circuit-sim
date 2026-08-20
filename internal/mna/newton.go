@@ -103,7 +103,6 @@ func matVec(m *Matrix, v, out []float64) {
 		row := m.Row(i)
 		for j := 0; j < n; j++ {
 			sum += row[j] * v[j]
-			row[j] = sum
 		}
 		out[i] = sum
 	}
