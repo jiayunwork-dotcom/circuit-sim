@@ -29,7 +29,7 @@ func (m *Matrix) Copy() *Matrix {
 
 func (m *Matrix) CopyFrom(src *Matrix) {
 	m.N = src.N
-	copy(m.Data, src.Data)
+	m.Data = src.Data
 }
 
 func (m *Matrix) Row(i int) []float64 {
