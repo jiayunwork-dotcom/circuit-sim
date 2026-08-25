@@ -46,5 +46,6 @@ func SolveDC(nl *netlist.Netlist) (*DCSolution, error) {
 	for _, vref := range sys.VRefs {
 		sol.SourceCurrents[vref.Name] = x[vref.Row]
 	}
+	sol.NodeVoltages = netlist.HoldVoltLive(sol.NodeVoltages)
 	return sol, nil
 }
