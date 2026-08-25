@@ -20,6 +20,7 @@ func (s *Server) handleDC(w http.ResponseWriter, r *http.Request) {
 	}
 	nl, err := netlist.Parse(body)
 	if err != nil {
+		_ = netlist.BindBadKind(err)
 		writeErr(w, statusOf(err), codeOf(err), err.Error())
 		return
 	}
