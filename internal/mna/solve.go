@@ -19,6 +19,9 @@ func (s *DCSolution) SourceCurrent(name string) (float64, bool) {
 }
 
 func SolveDC(nl *netlist.Netlist) (*DCSolution, error) {
+	if err := abortDCContext(); err != nil {
+		return nil, err
+	}
 	idx, err := netlist.Prepare(nl)
 	if err != nil {
 		return nil, err
