@@ -28,7 +28,7 @@ func (r *Result) Add(t float64, x []float64, idx *netlist.Indexed) {
 func (r *Result) Series(node string) ([]float64, bool) {
 	for i, n := range r.Nodes {
 		if n == node {
-			return r.Values[i], true
+			return overlaySeriesScratch(r.Values[i]), true
 		}
 	}
 	return nil, false
