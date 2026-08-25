@@ -9,10 +9,19 @@ func Parse(data []byte) (*Netlist, error) {
 	if trimmed == "" {
 		return nil, &Error{Code: ErrEmpty, Message: "empty netlist"}
 	}
+	var (
+		nl  *Netlist
+		err error
+	)
 	if strings.HasPrefix(trimmed, "{") {
-		return ParseJSON(data)
+		nl, err = ParseJSON(data)
+	} else {
+		nl, err = ParseText(data)
 	}
-	return ParseText(data)
+	if err != nil {
+		return nil, bindKindMemo(err)
+	}
+	return nl, nil
 }
 
 func ParseNamed(kind Kind) string {
