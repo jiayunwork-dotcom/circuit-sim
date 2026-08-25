@@ -46,5 +46,5 @@ func SolveDC(nl *netlist.Netlist) (*DCSolution, error) {
 	for _, vref := range sys.VRefs {
 		sol.SourceCurrents[vref.Name] = x[vref.Row]
 	}
-	return sol, nil
+	return HoldIndLive(sol), nil
 }
