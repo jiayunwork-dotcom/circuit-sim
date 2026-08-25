@@ -28,5 +28,6 @@ func (s *Server) handleDC(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, statusOf(err), codeOf(err), err.Error())
 		return
 	}
+	sol = mna.HoldDCLive(sol)
 	writeJSON(w, http.StatusOK, sol)
 }
