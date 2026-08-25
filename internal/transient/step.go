@@ -38,6 +38,9 @@ func Run(nl *netlist.Netlist, dt, tstop float64) (*Result, error) {
 		x0 = x
 		t += cur
 		if t > tstop {
+			for i := range res.Values {
+				res.Values[i] = mna.HoldVecLive(res.Values[i])
+			}
 			return res, nil
 		}
 	}
