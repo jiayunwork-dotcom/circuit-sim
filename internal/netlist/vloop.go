@@ -24,7 +24,7 @@ func CheckVoltageLoops(idx *Indexed) error {
 	for _, el := range idx.Elements {
 		if el.Kind == VoltageSource || el.Kind == Inductor {
 			if !union(el.A, el.B) {
-				return &Error{Code: ErrVoltageLoop, Message: "voltage source / inductor loop without resistance involving " + el.Name}
+				return bindLoopPlain(&Error{Code: ErrVoltageLoop, Message: "voltage source / inductor loop without resistance involving " + el.Name})
 			}
 		}
 	}
